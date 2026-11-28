@@ -7,7 +7,6 @@ import org.gradle.api.internal.provider.AbstractProperty
 import org.gradle.api.internal.provider.Providers
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
 
 plugins {
     id("com.android.application")
@@ -16,7 +15,7 @@ plugins {
 }
 
 val packageName = "org.fcitx.fcitx5.android.updater"
-val staticVersionName = "1.2.0"
+val staticVersionName = "1.2.1"
 val buildVersionName = exec("git describe --tags --long --always", staticVersionName)
 
 val javaVersion = JavaVersion.VERSION_11
@@ -33,12 +32,13 @@ kotlin {
 
 android {
     namespace = packageName
-    compileSdk = 36
-    buildToolsVersion = "36.1.0"
+    compileSdk = 37
+    compileSdkMinor = 2
+    buildToolsVersion = "37.0.0"
     defaultConfig {
         applicationId = packageName
         minSdk = 23
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 2
         versionName = buildVersionName
     }
@@ -111,18 +111,18 @@ tasks.withType<CompileArtProfileTask> { enabled = false }
 
 dependencies {
     implementation("net.swiftzer.semver:semver:2.1.0")
-    implementation("com.squareup.okhttp3:okhttp:5.3.2")
-    implementation("androidx.core:core-ktx:1.18.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
+    implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.activity:activity-compose:1.13.0")
-    implementation(platform("androidx.compose:compose-bom:2026.05.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
     implementation("androidx.compose.material:material")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
-    implementation("androidx.constraintlayout:constraintlayout-compose:1.1.1")
+    implementation("androidx.constraintlayout:constraintlayout-compose:1.1.2")
     implementation("androidx.navigation:navigation-compose:2.9.8")
-    val lifecycleVersion = "2.10.0"
+    val lifecycleVersion = "2.11.1"
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:$lifecycleVersion")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycleVersion")
 }
@@ -157,7 +157,6 @@ fun NamedDomainObjectContainer<out ApkSigningConfig>.createSigningConfigFromEnv(
             signKeyFile = file
         }
     }
-    @OptIn(ExperimentalEncodingApi::class)
     env("SIGN_KEY_BASE64")?.let {
         if (signKeyTempFile?.exists() == true) {
             signKeyFile = signKeyTempFile
